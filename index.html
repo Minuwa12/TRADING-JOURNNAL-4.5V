@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALPHA SOVEREIGN V76.0 | Cyber-Synaptic</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <style>
+        :root {
+            --bg: #010205; --panel: #0d111a; --accent: #4d7cff;
+            --success: #00ffa3; --danger: #ff4d4d; --border: rgba(255, 255, 255, 0.15);
+            --gold: #ffcc33; --cyan: #00f2ff; --glass: rgba(255, 255, 255, 0.03);
+            --purple: #b366ff;
+        }
+        * { box-sizing: border-box; transition: opacity 0.2s ease; cursor: none !important; }
+        html { font-size: 14px; } 
+        @media (min-width: 1600px) { html { font-size: 16px; } }
+
+        body.system-connect { animation: systemTear 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+        @keyframes systemTear { 0% { filter: blur(10px) hue-rotate(90deg); transform: scale(1.05) skewX(10deg); opacity: 0; } 40% { filter: blur(2px) invert(1); transform: scale(0.98) skewX(-5deg); opacity: 0.8; } 100% { filter: blur(0) hue-rotate(0) invert(0); transform: scale(1) skewX(0); opacity: 1; } }
+
+        body { background: var(--bg); color: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; display: flex; height: 100vh; width: 100vw; overflow: hidden; perspective: 1000px; transition: box-shadow 0.4s ease; }
+        body.emp-threat { box-shadow: inset 0 0 150px rgba(255, 77, 77, 0.15); }
+
+        .trade-quake { animation: quake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
+        @keyframes quake { 10%, 90% { transform: translate3d(-1px, 0, 0); filter: hue-rotate(10deg); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
+
+        #phantom-glow { position: fixed; width: 800px; height: 800px; background: radial-gradient(circle, rgba(0, 242, 255, 0.06) 0%, transparent 60%); border-radius: 50%; pointer-events: none; z-index: 0; transform: translate(-50%, -50%); transition: opacity 0.3s ease; }
+
+        .hyper-warp { animation: warpDrive 0.4s cubic-bezier(0.1, 0.8, 0.3, 1); }
+        @keyframes warpDrive { 0% { transform: scale(1); filter: blur(0); } 50% { transform: scale(0.98); filter: blur(3px) hue-rotate(15deg); } 100% { transform: scale(1); filter: blur(0); } }
+        
+        .emp-detonation { animation: empBlast 1.5s forwards; pointer-events: none; }
+        @keyframes empBlast { 0% { filter: invert(0) blur(0); } 10% { filter: invert(1) blur(5px); transform: scale(1.05); } 50% { filter: invert(1) blur(20px) contrast(3); opacity: 1; } 100% { opacity: 0; filter: blur(50px) grayscale(1); transform: scale(1.2); } }
+
+        #cursor-orb { position: fixed; width: 12px; height: 12px; background: var(--cyan); border-radius: 50%; pointer-events: none; z-index: 10000; box-shadow: 0 0 20px var(--cyan), 0 0 40px var(--cyan); transform: translate(-50%, -50%); transition: left 0.05s linear, top 0.05s linear, background 0.1s, box-shadow 0.1s; top: 50%; left: 50%; }
+        #cursor-orb::before, #cursor-orb::after { content: ''; position: absolute; top: 50%; left: 50%; border-radius: 50%; border: 1.5px solid rgba(0, 242, 255, 0.6); transform: translate(-50%, -50%); transition: all 0.2s ease; }
+        #cursor-orb::before { width: 28px; height: 28px; border-top-color: transparent; border-bottom-color: transparent; animation: spinOrb 1.5s linear infinite; }
+        #cursor-orb::after { width: 42px; height: 42px; border-left-color: transparent; border-right-color: transparent; animation: spinOrbReverse 2s linear infinite; }
+        @keyframes spinOrb { 0% { transform: translate(-50%, -50%) rotate(0deg); } 100% { transform: translate(-50%, -50%) rotate(360deg); } }
+        @keyframes spinOrbReverse { 0% { transform: translate(-50%, -50%) rotate(360deg); } 100% { transform: translate(-50%, -50%) rotate(0deg); } }
+
+        #cursor-orb.targeting-mode { box-shadow: 0 0 20px var(--danger), 0 0 40px var(--danger); background: var(--danger); }
+        #cursor-orb.targeting-mode::before { border-color: var(--danger); animation: spinOrb 0.4s linear infinite; border-top-color: transparent; border-bottom-color: transparent; border-width: 2px; }
+        #cursor-orb.targeting-mode::after { border-color: var(--gold); animation: spinOrbReverse 0.6s linear infinite; border-left-color: transparent; border-right-color: transparent; border-width: 2px; }
+        
+        body.flow-state-active { box-shadow: inset 0 0 150px rgba(255, 204, 51, 0.08); }
+        .flow-state-card { border-color: var(--gold) !important; animation: flowStatePulse 1.5s infinite alternate !important; z-index: 20; }
+        @keyframes flowStatePulse { 0% { box-shadow: 0 0 10px rgba(255,204,51,0.2), inset 0 0 10px rgba(255,204,51,0.1); transform: scale(1.02); } 100% { box-shadow: 0 0 40px rgba(255,204,51,0.8), inset 0 0 20px rgba(255,204,51,0.3); transform: scale(1.05); } }
+
+        body.inferno-active { box-shadow: inset 0 0 250px rgba(255, 60, 0, 0.15) !important; }
+        .streak-inferno { border-color: #ff3c00 !important; animation: infernoPulse 0.5s infinite alternate !important; }
+        @keyframes infernoPulse { 0% { box-shadow: 0 0 20px rgba(255,60,0,0.4), inset 0 -20px 30px rgba(255,60,0,0.2); transform: scale(1.05); } 100% { box-shadow: 0 0 60px rgba(255,60,0,0.8), inset 0 -40px 50px rgba(255,60,0,0.4); transform: scale(1.08); } }
+
+        .ath-glow { border-color: var(--cyan) !important; animation: athBreathe 2s infinite alternate !important; z-index: 20; }
+        @keyframes athBreathe { 0% { box-shadow: 0 0 20px rgba(0,242,255,0.1), inset 0 0 10px rgba(0,242,255,0.05); transform: scale(1); } 100% { box-shadow: 0 0 50px rgba(0,242,255,0.3), inset 0 0 20px rgba(0,242,255,0.15); transform: scale(1.02); } }
+
+        .scanline { position: fixed; left: 0; top: 0; width: 100vw; height: 100vh; background: linear-gradient(to bottom, transparent 50%, rgba(0, 242, 255, 0.015) 51%, transparent 100%); background-size: 100% 6px; pointer-events: none; z-index: 9998; animation: scanlineScroll 8s linear infinite; }
+        @keyframes scanlineScroll { 0% { background-position: 0 0; } 100% { background-position: 0 100vh; } }
+
+        .boot-beam { position: fixed; top: -10px; left: 0; width: 100vw; height: 8px; background: #fff; box-shadow: 0 0 40px 20px var(--cyan); z-index: 10005; animation: bootSweep 1.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; pointer-events: none; }
+        @keyframes bootSweep { 0% { top: -50px; opacity: 1; } 70% { opacity: 1; } 100% { top: 105vh; opacity: 0; } }
+
+        .neural-ticker { position: fixed; bottom: 0; left: 0; width: 100vw; height: 28px; background: #010205; border-top: 1px solid rgba(77, 124, 255, 0.3); z-index: 9999; display: flex; align-items: center; overflow: hidden; font-family: 'JetBrains Mono'; font-size: 0.75rem; color: var(--cyan); white-space: nowrap; box-shadow: 0 -5px 20px rgba(0,0,0,0.8); }
+        .ticker-text { display: inline-block; animation: scrollTicker 30s linear infinite; font-weight: 800; letter-spacing: 2px; }
+        @keyframes scrollTicker { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+        @keyframes bootUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+        .boot-seq { animation: bootUp 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; opacity: 0; }
+        .boot-1 { animation-delay: 0.1s; } .boot-2 { animation-delay: 0.3s; } .boot-3 { animation-delay: 0.5s; } .boot-4 { animation-delay: 0.7s; }
+
+        aside { width: 22rem; background: var(--panel); border-right: 3px solid var(--accent); padding: 2rem; display: flex; flex-direction: column; gap: 1rem; overflow-y: auto; flex-shrink: 0; z-index: 100; position: relative; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); padding-bottom: 4rem; overflow-x: hidden; }
+        .brand { font-size: 2.5rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; letter-spacing: 4px; }
+        .brand-text { background: linear-gradient(90deg, var(--accent), var(--success), var(--cyan), var(--accent)); background-size: 300%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: textShine 5s linear infinite; text-shadow: 0 0 20px rgba(77, 124, 255, 0.3); }
+        @keyframes textShine { to { background-position: 300% center; } }
+
+        .sidebar-uplink { position: absolute; bottom: -10px; left: 0; width: 100%; height: 5px; background: #fff; box-shadow: 0 0 30px 10px var(--cyan); z-index: 9000; animation: uplinkSweep 0.5s ease-out forwards; opacity: 0; pointer-events: none; }
+        @keyframes uplinkSweep { 0% { bottom: 0; opacity: 1; } 100% { bottom: 100%; opacity: 0; } }
+
+        .live-clock { font-family: 'JetBrains Mono'; font-size: 1.2rem; color: var(--success); font-weight: 800; display: flex; align-items: center; gap: 8px; margin-bottom: 0.5rem; transition: all 0.3s; }
+        .pulse-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; animation: pulseDot 1.5s infinite; }
+        @keyframes pulseDot { 0% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(0, 255, 163, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 255, 163, 0); } }
+
+        .sync-flare { animation: syncFlareAnim 0.6s ease-out; }
+        @keyframes syncFlareAnim { 0%, 100% { text-shadow: none; color: #94a3b8; } 50% { text-shadow: 0 0 20px var(--success); color: var(--success); transform: scale(1.02); } }
+
+        .bg-node { position: fixed; bottom: -20px; width: 3px; height: 3px; background: var(--cyan); border-radius: 50%; opacity: 0; box-shadow: 0 0 10px var(--cyan); animation: floatNode linear infinite; pointer-events: none; z-index: 1; }
+        @keyframes floatNode { 0% { transform: translateY(0); opacity: 0; } 10% { opacity: 0.3; } 90% { opacity: 0.1; } 100% { transform: translateY(-100vh); opacity: 0; } }
+
+        main { flex-grow: 1; padding: 2.5rem; padding-bottom: 4rem; overflow-y: auto; height: 100vh; display: block !important; transition: background-image 1.5s ease, all 0.5s ease;
+               background-color: var(--bg);
+               background-image: linear-gradient(rgba(77, 124, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(77, 124, 255, 0.03) 1px, transparent 1px), radial-gradient(circle at 50% 0%, rgba(0, 242, 255, 0.1) 0%, #010205 100%);
+               background-size: 40px 40px, 40px 40px, 100% 100%; animation: gridBreathe 10s infinite alternate, matrixHeartbeat 6s infinite alternate; position: relative; z-index: 10; }
+        @keyframes gridBreathe { 0% { background-position: 0px 0px, 0px 0px, 0px 0px; } 100% { background-position: 0px 20px, 0px 20px, 0px 0px; } }
+        @keyframes matrixHeartbeat { 0% { transform: scale(1); } 100% { transform: scale(1.002); } }
+        
+        body.zen-active aside { width: 0; padding: 0; border: none; opacity: 0; pointer-events: none; overflow: hidden; }
+        body.zen-active main { padding: 3rem 5rem; padding-bottom: 5rem; }
+        .zen-btn { background: none; border: 1px solid var(--cyan); color: var(--cyan); padding: 5px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: bold; }
+        .zen-btn:hover { background: var(--cyan); color: #000; box-shadow: 0 0 15px var(--cyan); }
+        .exit-zen { display: none; position: fixed; top: 20px; right: 30px; background: rgba(0,0,0,0.8); border: 2px solid var(--accent); color: white; padding: 10px 20px; border-radius: 10px; font-weight: 800; z-index: 9000; backdrop-filter: blur(5px); }
+        body.zen-active .exit-zen { display: block; animation: bootUp 0.5s ease forwards; }
+
+        .stat-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+        
+        .premium-card { background: #161c2d; border: 2px solid var(--border); border-radius: 1.5rem; padding: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.5); position: relative; overflow: hidden; transition: transform 0.1s ease-out, border-color 0.3s; transform-style: preserve-3d; }
+        .premium-card:hover { border-color: var(--cyan); z-index: 10; box-shadow: 0 30px 60px rgba(0,242,255,0.15); }
+        .premium-card::before { content: ''; position: absolute; top: 0; left: -150%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent); transform: skewX(-20deg) translateZ(0); animation: ambientSweep 6s infinite; pointer-events: none; z-index: 1; }
+        @keyframes ambientSweep { 0% { left: -150%; } 20% { left: 200%; } 100% { left: 200%; } }
+        
+        .premium-card::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 1.5rem; padding: 2px; background: linear-gradient(90deg, transparent, rgba(0,242,255,0.3), transparent); -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite: destination-out; mask-composite: exclude; animation: borderTravel 4s linear infinite; pointer-events: none; }
+        @keyframes borderTravel { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+
+        .stat-label { color: #94a3b8; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; transform: translateZ(20px); position: relative; z-index: 2; transition: all 0.3s; }
+        
+        /* V76.0 NEW: 3D DEEP CORE HOVER */
+        .stat-val { font-size: 2.4rem; font-weight: 800; margin-top: 0.5rem; font-family: 'JetBrains Mono'; color: #fff; display: inline-block; transform: translateZ(40px); position: relative; z-index: 2; transition: all 0.3s cubic-bezier(0.1, 0.8, 0.3, 1); }
+        .premium-card:hover .stat-val { transform: translateZ(70px) scale(1.1); text-shadow: 0 0 20px rgba(255,255,255,0.8); }
+        .premium-card:hover .stat-label { transform: translateZ(30px); color: #fff; }
+
+        .glitch-anim { animation: glitchText 0.3s cubic-bezier(.25, .46, .45, .94) both; }
+        @keyframes glitchText { 0% { text-shadow: 3px 0 var(--danger), -3px 0 var(--cyan); transform: translate(2px, 0); } 20% { text-shadow: -3px 0 var(--danger), 3px 0 var(--cyan); transform: translate(-2px, 0); } 40% { text-shadow: 3px 0 var(--danger), -3px 0 var(--cyan); transform: translate(2px, 0); } 60% { text-shadow: -3px 0 var(--danger), 3px 0 var(--cyan); transform: translate(-2px, 0); } 80% { text-shadow: 3px 0 var(--danger), -3px 0 var(--cyan); transform: translate(2px, 0); } 100% { text-shadow: none; transform: translate(0, 0); } }
+
+        .best-trade-badge { position: absolute; bottom: 1.2rem; right: 1.2rem; top: auto; font-size: 0.7rem; background: rgba(0, 255, 163, 0.15); color: var(--success); padding: 4px 8px; border-radius: 6px; font-weight: 800; font-family: 'JetBrains Mono'; border: 1px solid var(--success); transform: translateZ(30px); z-index: 2;}
+
+        .dd-alert { border-color: var(--danger) !important; animation: ddPulse 1.5s infinite; }
+        @keyframes ddPulse { 0% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(255, 77, 77, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 77, 77, 0); } }
+
+        .progress-container { margin-bottom: 2rem; padding: 1rem 1.5rem; background: #161c2d; border: 2px solid var(--border); border-radius: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.3); position: relative; overflow: hidden; }
+        .progress-track { width: 100%; height: 14px; background: rgba(0,0,0,0.5); border-radius: 10px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); margin-top: 0.8rem; position: relative; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--purple), var(--cyan)); transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 0 20px rgba(179, 102, 255, 0.5); }
+        
+        .progress-fill::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: linear-gradient(90deg, transparent, rgba(255,255,255,0.4) 50%, transparent); animation: liquidPlasma 1.5s linear infinite; mix-blend-mode: overlay; }
+        @keyframes liquidPlasma { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+        .level-text { font-size: 1.4rem; font-family: 'JetBrains Mono'; font-weight: 800; color: #fff; text-shadow: 0 0 15px rgba(255,255,255,0.5); }
+        .rank-glow { color: var(--purple); text-shadow: 0 0 15px var(--purple); margin-left: 10px; transition: color 0.5s; }
+
+        .chart-box { background: #161c2d; border: 2px solid var(--border); border-radius: 1.5rem; padding: 1.5rem; margin-bottom: 2rem; height: 30rem; width: 100%; position: relative; transition: transform 0.1s ease-out; transform-style: preserve-3d; }
+        canvas { animation: chartBreathe 4s infinite alternate; transform: translateZ(30px); transition: filter 1s ease; width: 100%; height: 100%; display: block; }
+        .liquid-glow-win { filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.6)) drop-shadow(0 0 30px rgba(0, 242, 255, 0.4)); animation: chartPulseWin 3s infinite alternate !important; }
+        .liquid-glow-loss { filter: drop-shadow(0 0 15px rgba(255, 77, 77, 0.6)) drop-shadow(0 0 30px rgba(255, 77, 77, 0.4)); animation: chartPulseLoss 3s infinite alternate !important; }
+        @keyframes chartPulseWin { 0% { filter: drop-shadow(0 0 10px rgba(0, 242, 255, 0.4)); } 100% { filter: drop-shadow(0 0 30px rgba(0, 242, 255, 0.8)); } }
+        @keyframes chartPulseLoss { 0% { filter: drop-shadow(0 0 10px rgba(255, 77, 77, 0.4)); } 100% { filter: drop-shadow(0 0 30px rgba(255, 77, 77, 0.8)); } }
+
+        .calendar-section { background: #0a0f1d; border: 2px solid var(--border); border-radius: 1.5rem; padding: 2rem; margin-bottom: 2rem; }
+        .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.8rem; width: 100%; }
+        .cal-day { height: 4.5rem; border-radius: 1rem; background: var(--glass); border: 1px solid #475569; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; transition: transform 0.2s; position: relative; cursor: crosshair !important; }
+        .cal-day:hover { transform: scale(1.1); background: #fff; color: #000; z-index: 10; }
+        .cal-win { background: rgba(0, 255, 163, 0.2) !important; color: var(--success); border-color: var(--success); }
+        .cal-loss { background: rgba(255, 61, 61, 0.2) !important; color: var(--danger); border-color: var(--danger); }
+        .cal-today { border: 2px solid var(--gold) !important; box-shadow: 0 0 15px var(--gold); }
+
+        .edge-matrix { display: flex; gap: 1rem; width: 100%; margin-bottom: 3rem; }
+        .edge-box { flex: 1; background: #161c2d; border: 2px solid var(--border); border-radius: 1rem; padding: 1rem; text-align: center; font-family: 'JetBrains Mono'; transition: 0.3s; }
+        .edge-box:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .edge-day { color: #a0aec0; font-size: 0.7rem; font-weight: 800; font-family: 'Plus Jakarta Sans'; margin-bottom: 5px; }
+
+        table { width: 100%; border-collapse: separate; border-spacing: 0 8px; background: none; margin-bottom: 5rem; perspective: 1000px; }
+        td, th { padding: 1.2rem; font-size: 1.1rem; font-family: 'JetBrains Mono'; text-align: left; background: #161c2d; border-top: 2px solid var(--border); border-bottom: 2px solid var(--border); transition: all 0.3s ease; }
+        th { background: #1e293b; color: var(--gold); text-transform: uppercase; font-size: 0.8rem; font-family: 'Plus Jakarta Sans'; border: none; border-radius: 10px; }
+        
+        tr.win-row td:first-child { border-left: 3px solid var(--success); box-shadow: inset 15px 0 20px -15px rgba(0, 255, 163, 0.3); border-radius: 15px 0 0 15px; }
+        tr.loss-row td:first-child { border-left: 3px solid var(--danger); box-shadow: inset 15px 0 20px -15px rgba(255, 77, 77, 0.3); border-radius: 15px 0 0 15px; }
+        td:last-child { border-right: 2px solid var(--border); border-radius: 0 15px 15px 0; }
+        
+        tr { animation: glitchTear 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; opacity: 0; transform-style: preserve-3d; transition: transform 0.1s ease-out; }
+        @keyframes glitchTear { 0% { transform: translateX(-50px); opacity: 0; text-shadow: 4px 0 var(--danger), -4px 0 var(--cyan); } 20% { transform: translateX(10px); opacity: 1; text-shadow: -4px 0 var(--danger), 4px 0 var(--cyan); } 40% { transform: translateX(-5px); text-shadow: 2px 0 var(--danger), -2px 0 var(--cyan); } 60% { transform: translateX(2px); text-shadow: -2px 0 var(--danger), 2px 0 var(--cyan); } 100% { transform: translateX(0); opacity: 1; text-shadow: none; } }
+        
+        tr:hover td { background: linear-gradient(90deg, #1a233a, #1f2d4a, #1a233a); background-size: 200% 100%; animation: rowScan 2s linear infinite; border-color: var(--accent); box-shadow: 0 0 15px rgba(77, 124, 255, 0.2); transform: translateZ(10px); z-index: 10; position: relative; }
+        @keyframes rowScan { 0% { background-position: 100% 0; } 100% { background-position: -100% 0; } }
+        
+        .row-shatter { animation: shatterAnim 0.4s forwards; }
+        @keyframes shatterAnim { 0% { transform: scale(1); opacity: 1; filter: blur(0); } 100% { transform: scale(0.9) translateY(20px); opacity: 0; filter: blur(10px) drop-shadow(0 0 20px var(--danger)); background: rgba(255,77,77,0.3); } }
+        
+        .delete-btn { display: inline-block; transition: 0.2s; cursor: none; }
+        .delete-btn:hover { animation: trashJitter 0.3s infinite linear; text-shadow: 0 0 15px var(--danger); transform: scale(1.3); }
+        @keyframes trashJitter { 0% {transform: translate(1px, 1px) rotate(0deg);} 25% {transform: translate(-1px, -2px) rotate(-5deg);} 50% {transform: translate(-3px, 0px) rotate(5deg);} 75% {transform: translate(2px, 2px) rotate(-5deg);} 100% {transform: translate(1px, -1px) rotate(5deg);} }
+
+        .session-badge { padding: 4px 12px; border-radius: 20px; font-size: 0.65rem; font-weight: 900; letter-spacing: 1px; text-shadow: none; box-shadow: 0 0 10px rgba(0,0,0,0.5); display: inline-block; text-align: center; width: 60px; }
+        .badge-ldn { background: rgba(0, 242, 255, 0.15); color: var(--cyan); border: 1px solid var(--cyan); }
+        .badge-ny { background: rgba(77, 124, 255, 0.15); color: var(--accent); border: 1px solid var(--accent); }
+        .badge-asia { background: rgba(179, 102, 255, 0.15); color: var(--purple); border: 1px solid var(--purple); }
+
+        .note-icon { background: rgba(255, 204, 51, 0.2); padding: 4px 8px; border-radius: 6px; border: 1px solid var(--gold); position: relative; }
+        .note-icon:hover::after { content: attr(data-note); position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%); background: rgba(0, 10, 20, 0.95); border: 1px solid var(--cyan); box-shadow: 0 0 20px rgba(0, 242, 255, 0.3); color: var(--cyan); padding: 12px; border-radius: 4px; font-size: 0.9rem; font-family: 'JetBrains Mono'; text-transform: uppercase; letter-spacing: 1px; width: 220px; z-index: 1000; backdrop-filter: blur(5px); background-image: linear-gradient(to bottom, transparent 50%, rgba(0, 242, 255, 0.1) 51%, transparent 100%); background-size: 100% 4px; }
+
+        .glass-box { background: var(--glass); border: 1px solid var(--border); border-radius: 1.2rem; padding: 1.5rem; margin-bottom: 0.8rem; position: relative; overflow: hidden; z-index: 1; }
+        .glass-trace { position: absolute; width: 150px; height: 150px; background: radial-gradient(circle, rgba(0, 242, 255, 0.25) 0%, transparent 60%); border-radius: 50%; z-index: -1; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+        .glass-box:hover .glass-trace { opacity: 1; }
+
+        input, select { width: 100%; background: #000; border: 1px solid #475569; color: #fff; padding: 0.8rem; border-radius: 0.8rem; font-family: 'JetBrains Mono'; margin-top: 0.5rem; transition: box-shadow 0.3s, border-color 0.3s, background 0.3s; }
+        
+        /* V76.0 NEW: QUANTUM UPLOAD FILE INDICATOR */
+        input[type="file"].secured-file { border: 1px solid var(--success) !important; color: var(--success); box-shadow: 0 0 15px rgba(0, 255, 163, 0.3), inset 0 0 10px rgba(0, 255, 163, 0.2); animation: fileSecure 0.3s ease; }
+        @keyframes fileSecure { 0% { transform: scale(0.98); } 50% { background: rgba(0, 255, 163, 0.2); transform: scale(1.02); } 100% { transform: scale(1); } }
+
+        input:focus, select:focus { border-color: var(--accent); outline: none; }
+        .typing-pulse { animation: inputTyping 0.1s infinite alternate; }
+        @keyframes inputTyping { 0% { box-shadow: 0 0 10px var(--cyan); } 100% { box-shadow: 0 0 20px var(--cyan), inset 0 0 10px var(--cyan); border-color: #fff; } }
+        
+        .btn-log { width: 100%; background: var(--accent); color: white; border: none; padding: 1.2rem; border-radius: 1rem; font-weight: 800; text-transform: uppercase; margin-top: 0.8rem; position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; z-index: 1; cursor: pointer; }
+        .btn-log:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(77,124,255,0.3); }
+        .btn-log::after { content: ''; position: absolute; top: 0; left: -100%; width: 20%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent); animation: laserSweep 3s infinite ease-in-out; z-index: -1; transform: skewX(-20deg); pointer-events: none; }
+        @keyframes laserSweep { 0% { left: -100%; } 20% { left: 200%; } 100% { left: 200%; } }
+        
+        .btn-log.overclock::after { animation: laserSweep 0.2s infinite linear !important; background: linear-gradient(90deg, transparent, rgba(0,255,163,0.8), transparent) !important; }
+
+        .btn-backup { animation: goldBreathe 3s infinite alternate; border: 1px solid var(--gold) !important; }
+        @keyframes goldBreathe { 0% { box-shadow: 0 0 5px rgba(255, 204, 51, 0.2); } 100% { box-shadow: 0 0 20px rgba(255, 204, 51, 0.6); } }
+
+        .emp-btn { transition: all 0.3s; }
+        .emp-btn:hover { background: rgba(255, 77, 77, 0.1) !important; text-shadow: 0 0 10px var(--danger); letter-spacing: 2px; }
+
+        .ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.6); transform: scale(0); animation: rippleEffect 0.6s linear; pointer-events: none; }
+        @keyframes rippleEffect { to { transform: scale(4); opacity: 0; } }
+
+        .alpha-particle { position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999; opacity: 1; }
+        
+        .matrix-drop { position: fixed; font-family: 'JetBrains Mono'; font-weight: 900; pointer-events: none; z-index: 10000; animation: matrixFall linear forwards; opacity: 0; }
+        @keyframes matrixFall { 0% { transform: translateY(-5vh); opacity: 1; } 100% { transform: translateY(105vh); opacity: 0; } }
+
+        .shatter-shard { position: fixed; pointer-events: none; z-index: 10000; box-shadow: 0 0 10px rgba(255, 77, 77, 0.8); }
+
+        #chartModal { opacity: 0; pointer-events: none; display: flex; position: fixed; z-index: 9999; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); justify-content: center; align-items: center; backdrop-filter: blur(10px); transition: opacity 0.3s ease; }
+        #chartModal.active-modal { opacity: 1 !important; pointer-events: all !important; }
+        .modal-unfold { animation: cyberFold 0.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; }
+        @keyframes cyberFold { 0% { transform: scale3d(0, 0.01, 1); filter: blur(20px) contrast(5); opacity: 0; } 40% { transform: scale3d(1, 0.01, 1); filter: blur(5px) contrast(2); opacity: 1; } 100% { transform: scale3d(1, 1, 1); filter: blur(0) contrast(1); opacity: 1; } }
+
+        .sonic-shockwave { position: fixed; border-radius: 50%; border: 4px solid var(--cyan); top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0); opacity: 1; pointer-events: none; z-index: 9999; animation: shockwaveAnim 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; mix-blend-mode: screen; }
+        @keyframes shockwaveAnim { 0% { transform: translate(-50%, -50%) scale(0); border-width: 15px; opacity: 1; filter: hue-rotate(0deg); } 100% { transform: translate(-50%, -50%) scale(50); border-width: 0px; opacity: 0; filter: hue-rotate(90deg); } }
+
+        body.system-damage { animation: damageFlash 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+        @keyframes damageFlash { 0% { box-shadow: inset 0 0 250px rgba(255, 77, 77, 0.8); filter: contrast(1.5) saturate(1.5); } 100% { box-shadow: inset 0 0 0 rgba(255, 77, 77, 0); filter: contrast(1) saturate(1); } }
+
+        .auto-rank-badge { font-size: 0.65rem; color: var(--success); text-shadow: 0 0 10px var(--success); font-weight: 800; animation: blinkRank 2s infinite; }
+        @keyframes blinkRank { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        .session-row { display: flex; justify-content: space-between; font-family: 'JetBrains Mono'; font-size: 0.85rem; margin-top: 0.5rem; padding: 0.6rem; border-radius: 0.5rem; border: 1px solid rgba(255,255,255,0.05); transition: all 0.3s; position: relative; overflow: hidden; }
+        .ses-name { font-weight: 800; color: #8a9bb3; transition: color 0.3s; z-index: 2; padding-left: 18px !important; }
+        .ses-time { color: #8a9bb3; transition: color 0.3s; z-index: 2; font-weight: 600; }
+        
+        .session-row.active { background: rgba(0, 242, 255, 0.05); border-color: rgba(0, 242, 255, 0.5); }
+        .session-row.active .ses-name { color: var(--cyan); text-shadow: 0 0 10px var(--cyan); }
+        .session-row.active .ses-time { color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.5); }
+        .session-row.active::before { content: ''; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 10px var(--cyan); animation: livePing 1s infinite; z-index: 2; }
+        
+        .session-row.active-overlap { background: rgba(255, 204, 51, 0.05); border-color: rgba(255, 204, 51, 0.5); animation: overlapPulse 2s infinite alternate; }
+        .session-row.active-overlap .ses-name { color: var(--gold); text-shadow: 0 0 10px var(--gold); }
+        .session-row.active-overlap .ses-time { color: #fff; text-shadow: 0 0 5px rgba(255,255,255,0.5); }
+        .session-row.active-overlap::before { content: ''; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); animation: livePing 1s infinite; z-index: 2;}
+        
+        @keyframes livePing { 0% { box-shadow: 0 0 0 0 rgba(0, 242, 255, 0.7); } 70% { box-shadow: 0 0 0 6px rgba(0, 242, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(0, 242, 255, 0); } }
+        @keyframes overlapPulse { 0% { box-shadow: inset 0 0 5px rgba(255, 204, 51, 0.1); } 100% { box-shadow: inset 0 0 20px rgba(255, 204, 51, 0.3); } }
+        
+        .radar-sweep { position: absolute; top: 0; left: -100%; width: 50%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent); animation: radarSweep 4s infinite linear; pointer-events: none; z-index: 1; transform: skewX(-20deg); }
+        @keyframes radarSweep { 0% { left: -100%; } 100% { left: 200%; } }
+
+        /* V76.0 NEW: SYNAPTIC CURSOR TRAIL */
+        .cursor-trail { position: fixed; width: 6px; height: 6px; background: var(--cyan); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%, -50%); opacity: 0.6; box-shadow: 0 0 10px var(--cyan); animation: trailFade 0.4s ease-out forwards; }
+        @keyframes trailFade { 100% { opacity: 0; transform: translate(-50%, -50%) scale(0); } }
+
+        /* V76.0 NEW: GRID SONAR PING */
+        .sonar-ping { position: fixed; border: 2px solid rgba(0, 242, 255, 0.4); border-radius: 50%; pointer-events: none; z-index: 1; transform: translate(-50%, -50%) scale(0); animation: sonarExpand 1s cubic-bezier(0.1, 0.8, 0.3, 1) forwards; }
+        @keyframes sonarExpand { 100% { transform: translate(-50%, -50%) scale(10); opacity: 0; border-width: 0px; } }
+
+    </style>
+</head>
+<body onload="init()" class="system-connect">
+
+<div id="phantom-glow"></div>
+<div class="boot-beam"></div>
+
+<div id="levelUpMatrix" style="display:none; position:fixed; top:0; left:0; width:100vw; height:100vh; background:rgba(0,242,255,0.05); backdrop-filter:blur(8px); z-index:10001; justify-content:center; align-items:center; flex-direction:column; color:#fff; pointer-events:none;">
+    <h1 style="font-family:'JetBrains Mono'; font-size: 5rem; text-shadow: 0 0 30px var(--cyan); margin:0; letter-spacing: 5px;">RANK ASCENSION</h1>
+    <h2 id="newRankDisplay" style="color:var(--gold); font-size:3rem; text-shadow: 0 0 20px var(--gold); letter-spacing: 3px;"></h2>
+</div>
+
+<div class="neural-ticker"><div class="ticker-text boot-seq boot-4">SYSTEM V76.0 CYBER-SYNAPTIC ACTIVE // CURSOR TRAIL ENGAGED // GRID SONAR ONLINE // DEEP-CORE 3D HOVER LOADED //</div></div>
+<div id="cursor-orb"></div>
+<div class="scanline"></div>
+
+<div id="chartModal" onclick="closeModal()">
+    <img id="modalImg" src="" style="max-width:90%; border:3px solid var(--accent); border-radius:1.5rem; box-shadow: 0 0 40px rgba(77, 124, 255, 0.4);">
+</div>
+
+<button class="exit-zen" onclick="toggleZen()">EXIT ZEN MODE</button>
+
+<aside class="boot-seq boot-1">
+    <div class="brand"><span class="brand-text">ALPHA_V76.0</span> <button class="zen-btn" onclick="toggleZen()">ZEN MODE</button></div>
+    
+    <div id="vaultStatusText" class="live-clock" style="font-size: 0.8rem; color: #94a3b8; font-weight: 800; display: flex; align-items: center; gap: 5px; margin-bottom: 0.5rem; transition: all 0.3s;"><div class="pulse-dot" style="width:6px; height:6px; background:var(--success); border-radius:50%;"></div> VAULT MIRRORING ACTIVE</div>
+    
+    <div class="glass-box" style="padding: 1.2rem;">
+        <div class="radar-sweep"></div>
+        <div style="font-size:0.85rem; color:var(--accent); font-weight:800; margin-bottom: 0.5rem; position:relative; z-index:2; display: flex; justify-content: space-between; align-items: center;">
+            GLOBAL LIQUIDITY <span id="liveSlstClock" style="color:var(--success); font-family: 'JetBrains Mono'; text-shadow: 0 0 10px rgba(0,255,163,0.5);">--:--:-- SLST</span>
+        </div>
+        
+        <div id="currentSessionBanner" style="text-align: center; padding: 8px; margin-bottom: 10px; border-radius: 6px; font-family: 'JetBrains Mono'; font-weight: 900; font-size: 0.9rem; letter-spacing: 1px; transition: all 0.3s; position: relative; z-index: 2; border: 1px solid transparent;">
+            SYNCING MATRIX...
+        </div>
+
+        <div class="session-row" id="sesAsia">
+            <span class="ses-name">ASIA (TYO)</span>
+            <span class="ses-time">05:30 - 14:30</span>
+        </div>
+        <div class="session-row" id="sesLdn">
+            <span class="ses-name">LONDON</span>
+            <span class="ses-time">13:30 - 22:30</span>
+        </div>
+        <div class="session-row" id="sesNy">
+            <span class="ses-name">NEW YORK</span>
+            <span class="ses-time">18:30 - 03:30</span>
+        </div>
+        <div class="session-row" id="sesOverlap">
+            <span class="ses-name">LDN/NY SYNC</span>
+            <span class="ses-time">18:30 - 22:30</span>
+        </div>
+    </div>
+
+    <div class="glass-box" id="calcContainer">
+        <label style="font-size:0.7rem; color:var(--accent); font-weight:800; position:relative; z-index:2;">PRECISION FX CALCULATOR</label>
+        <select id="fxPair" onchange="calcLots()" style="position:relative; z-index:2;">
+            <option value="10">EUR/USD</option><option value="10">GBP/USD</option>
+            <option value="10">AUD/USD</option><option value="10">NZD/USD</option>
+            <option value="7.10">GBP/JPY</option><option value="1">GOLD (XAU)</option>
+            <option value="11.20">USD/CHF</option><option value="7.40">USD/CAD</option>
+            <option value="100">NAS100</option>
+        </select>
+        <input type="number" id="bal" value="10000" placeholder="Balance ($)" oninput="calcLots(); updateDisplay();" style="position:relative; z-index:2;">
+        <div style="display:flex; gap:0.5rem; margin-top:0.5rem; position:relative; z-index:2;">
+            <div style="flex:1;">
+                <label style="font-size:0.55rem; color:#94a3b8">RISK %</label>
+                <input type="number" id="riskPct" value="1" step="0.1" oninput="syncRisk('pct')">
+            </div>
+            <div style="flex:1;">
+                <label style="font-size:0.55rem; color:#94a3b8">RISK $</label>
+                <input type="number" id="riskCash" value="100" oninput="syncRisk('cash')">
+            </div>
+        </div>
+        <input type="number" id="sl" value="20" placeholder="Stop Loss (Pips)" oninput="calcLots()" style="position:relative; z-index:2;">
+        <div id="lotOut" style="font-size:4rem; font-weight:800; color:var(--success); text-align:center; text-shadow: 0 0 20px rgba(0,255,163,0.4); position:relative; z-index:2;">1.00</div>
+    </div>
+
+    <div class="glass-box" style="position: relative;">
+        <div style="display:flex; justify-content:space-between; align-items:center; position:relative; z-index:2; margin-bottom:0.5rem;">
+            <label style="font-size:0.7rem; color:#94a3b8">EXECUTION COMMAND</label>
+            <span class="auto-rank-badge">AUTO-RANK ONLINE</span>
+        </div>
+        <select id="tSession" style="width:100%; position:relative; z-index:2;">
+            <option value="LDN">LONDON</option>
+            <option value="NY">NEW YORK</option>
+            <option value="ASIA">ASIA</option>
+        </select>
+        <input type="date" id="tDate" value="2026-02-23" style="position:relative; z-index:2;">
+        <input type="text" id="tTicker" placeholder="Symbol (e.g., XAUUSD)" style="position:relative; z-index:2;">
+        <input type="number" id="tProfit" placeholder="Net Realized P/L ($)" style="position:relative; z-index:2;">
+        <input type="text" id="tNotes" placeholder="Journal Notes / Setup logic..." style="position:relative; z-index:2;">
+        <input type="file" id="tImg" accept="image/*" style="font-size:0.7rem; border:none; background:none; position:relative; z-index:2;">
+        
+        <button class="btn-log" id="logBtn" onclick="logTrade(event)" onmouseenter="document.getElementById('cursor-orb').classList.add('targeting-mode'); scrambleText(this)" onmouseleave="document.getElementById('cursor-orb').classList.remove('targeting-mode')">
+            <span class="btn-text">EXECUTE LOG</span>
+        </button>
+        
+        <button class="btn-log btn-backup" style="background:var(--gold); color:black;" onclick="copyBackup()">CLOUD BACKUP</button>
+        
+        <button class="emp-btn" id="empBtn" style="background:none; border:1px solid var(--danger); color:var(--danger); width:100%; margin-top:1rem; padding:0.5rem; border-radius:0.5rem; font-size:0.7rem; cursor:pointer;" onclick="hardReset()" onmouseenter="scrambleEMP(this)" onmouseleave="resetEMP(this)">EMP MATRIX WIPE</button>
+    </div>
+</aside>
+
+<main id="terminalMain">
+    <div class="stat-grid boot-seq boot-2">
+        <div class="premium-card" id="alphaCard">
+            <div class="stat-label">Lifetime Alpha</div>
+            $<div id="totalPL" class="stat-val" style="color:var(--success)">0.00</div>
+            <div id="bestTrade" class="best-trade-badge">BEST: $0</div>
+        </div>
+        <div class="premium-card"><div class="stat-label">Max Drawdown</div><div id="maxDD" class="stat-val" style="color:var(--danger)">0.00</div><span style="color:var(--danger); font-size:1.5rem; font-weight:800;">%</span></div>
+        <div class="premium-card" id="winStreakCard"><div class="stat-label">Win Streak</div><div id="winStreak" class="stat-val" style="color:var(--gold)">0</div></div>
+        <div class="premium-card"><div class="stat-label">LDN Efficiency</div><div id="ldnWR" class="stat-val" style="color:var(--cyan)">0</div><span style="color:var(--cyan); font-size:1.5rem; font-weight:800;">%</span></div>
+        <div class="premium-card"><div class="stat-label">NY Efficiency</div><div id="nyWR" class="stat-val" style="color:var(--accent)">0</div><span style="color:var(--accent); font-size:1.5rem; font-weight:800;">%</span></div>
+        <div class="premium-card"><div class="stat-label">Consistency</div><div id="consistScore" class="stat-val">0</div><span style="font-size:1.5rem; font-weight:800;">%</span></div>
+    </div>
+
+    <div class="progress-container boot-seq boot-2">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <span style="font-size: 0.85rem; font-weight: 800; color: #a0aec0; text-transform: uppercase; letter-spacing: 2px;">SOVEREIGN LIFETIME RANKING</span>
+            <span class="level-text">LEVEL <span id="lvlDisplay">1</span> <span id="rankText" class="rank-glow">NOVICE</span></span>
+        </div>
+        <div class="progress-track">
+            <div id="targetBar" class="progress-fill"></div>
+        </div>
+        <div style="text-align: right; margin-top: 8px; font-size: 0.8rem; color: #94a3b8; font-family: 'JetBrains Mono'; font-weight: bold;" id="progressSubtext">0% TO NEXT LEVEL</div>
+    </div>
+
+    <div class="chart-box boot-seq boot-3" id="mainChartBox"><canvas id="mainChart"></canvas></div>
+    <div class="calendar-section boot-seq boot-4">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+            <button onclick="changeMonth(-1)" style="background:none; border:none; color:var(--accent); font-size:2.5rem;"><</button>
+            <div id="calHeader" style="font-weight:800; font-size:2rem; color:var(--accent);">February 2026</div>
+            <button onclick="changeMonth(1)" style="background:none; border:none; color:var(--accent); font-size:2.5rem;">></button>
+        </div>
+        <div class="calendar-grid" id="calDays"></div>
+    </div>
+    <div class="edge-matrix boot-seq boot-4" id="edgeMatrix"></div>
+    <table class="boot-seq boot-4" id="tradeTable">
+        <thead><tr><th>DATE</th><th>SESSION</th><th>TICKER</th><th>PNL</th><th>NOTES</th><th>AUDIT</th><th>ACTION</th></tr></thead>
+        <tbody id="logs"></tbody>
+    </table>
+</main>
+
+<script>
+    const currentKey = 'alpha_v73';
+    const legacyKeys = ['alpha_trades', 'alpha_v70', 'alpha_v71', 'alpha_v72'];
+    let trades = [];
+    let db, mainChart;
+    let currentNumbers = { totalPL: 0, maxDD: 0, winStreak: 0, ldnWR: 0, nyWR: 0, consistScore: 0 };
+    let currentViewDate = new Date();
+    let lastLevel = 1;
+    let baseTitle = "ALPHA SOVEREIGN V76.0 | Cyber-Synaptic";
+
+    // V76.0 NEW: SYNAPTIC CURSOR TRAIL ENGINE
+    function spawnCursorTrail(x, y) {
+        let trail = document.createElement('div');
+        trail.className = 'cursor-trail';
+        trail.style.left = x + 'px';
+        trail.style.top = y + 'px';
+        document.body.appendChild(trail);
+        setTimeout(() => trail.remove(), 400);
+    }
+
+    document.addEventListener('mousemove', (e) => {
+        const orb = document.getElementById('cursor-orb');
+        if(orb) { orb.style.left = e.clientX + 'px'; orb.style.top = e.clientY + 'px'; }
+        const glow = document.getElementById('phantom-glow');
+        if(glow) { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; }
+        
+        spawnCursorTrail(e.clientX, e.clientY); // Spawn trail dots
+    });
+
+    // V76.0 NEW: GRID SONAR PING
+    document.getElementById('terminalMain').addEventListener('click', (e) => {
+        if (e.target.id === 'terminalMain') {
+            let ping = document.createElement('div');
+            ping.className = 'sonar-ping';
+            ping.style.left = e.clientX + 'px';
+            ping.style.top = e.clientY + 'px';
+            document.body.appendChild(ping);
+            playHapticAudio(true); // Faint ping sound
+            setTimeout(() => ping.remove(), 1000);
+        }
+    });
+
+    // V76.0 NEW: QUANTUM FILE SECURE LISTENER
+    document.getElementById('tImg').addEventListener('change', function(e) {
+        if(this.files && this.files[0]) {
+            this.classList.add('secured-file');
+            playHapticAudio(true);
+        } else {
+            this.classList.remove('secured-file');
+        }
+    });
+
+    // V76.0 NEW: NUCLEAR EMP SCRAMBLER
+    function scrambleEMP(btn) {
+        document.body.classList.add('emp-threat');
+        if(btn.scrambleInt) return;
+        let chars = "$#X01@*&!";
+        btn.scrambleInt = setInterval(() => {
+            let str = "";
+            for(let i=0; i<15; i++) str += chars[Math.floor(Math.random()*chars.length)];
+            btn.innerText = str;
+        }, 50);
+    }
+    function resetEMP(btn) {
+        document.body.classList.remove('emp-threat');
+        if(btn.scrambleInt) {
+            clearInterval(btn.scrambleInt);
+            btn.scrambleInt = null;
+        }
+        btn.innerText = "EMP MATRIX WIPE";
+    }
+
+    function initGlassTrace() {
+        document.querySelectorAll('.glass-box').forEach(box => {
+            let trace = document.createElement('div');
+            trace.className = 'glass-trace';
+            box.appendChild(trace);
+            box.addEventListener('mousemove', e => {
+                let rect = box.getBoundingClientRect();
+                trace.style.left = (e.clientX - rect.left - 75) + 'px';
+                trace.style.top = (e.clientY - rect.top - 75) + 'px';
+            });
+        });
+    }
+
+    function checkSessions() {
+        const nowString = new Date().toLocaleString("en-US", { timeZone: "Asia/Colombo" });
+        const now = new Date(nowString);
+        
+        const slstClock = document.getElementById('liveSlstClock');
+        if (slstClock) {
+            slstClock.innerText = now.toLocaleTimeString('en-US', { hour12: false }) + ' SLST';
+        }
+
+        const h = now.getHours();
+        const m = now.getMinutes();
+        const timeVal = h + (m / 60);
+
+        const isAsia = timeVal >= 5.5 && timeVal < 14.5;
+        const isLdn = timeVal >= 13.5 && timeVal < 22.5;
+        const isNy = (timeVal >= 18.5 && timeVal <= 24) || (timeVal >= 0 && timeVal < 3.5);
+        const isOverlap = timeVal >= 18.5 && timeVal < 22.5;
+
+        const elAsia = document.getElementById('sesAsia'); if(elAsia) elAsia.className = 'session-row' + (isAsia ? ' active' : '');
+        const elLdn = document.getElementById('sesLdn'); if(elLdn) elLdn.className = 'session-row' + (isLdn ? ' active' : '');
+        const elNy = document.getElementById('sesNy'); if(elNy) elNy.className = 'session-row' + (isNy ? ' active' : '');
+        const elOverlap = document.getElementById('sesOverlap'); if(elOverlap) elOverlap.className = 'session-row' + (isOverlap ? ' active-overlap' : '');
+
+        const banner = document.getElementById('currentSessionBanner');
+        let currentDomSession = "ASIA"; 
+        
+        if (banner) {
+            if (isOverlap) {
+                banner.innerText = "🔥 LDN / NY OVERLAP";
+                banner.style.color = "var(--gold)";
+                banner.style.backgroundColor = "rgba(255, 204, 51, 0.1)";
+                banner.style.borderColor = "var(--gold)";
+                banner.style.boxShadow = "0 0 15px rgba(255, 204, 51, 0.3)";
+                currentDomSession = "NY";
+            } else if (isLdn) {
+                banner.innerText = "🟢 LONDON ACTIVE";
+                banner.style.color = "var(--cyan)";
+                banner.style.backgroundColor = "rgba(0, 242, 255, 0.1)";
+                banner.style.borderColor = "var(--cyan)";
+                banner.style.boxShadow = "0 0 15px rgba(0, 242, 255, 0.3)";
+                currentDomSession = "LDN";
+            } else if (isNy) {
+                banner.innerText = "🔵 NEW YORK ACTIVE";
+                banner.style.color = "var(--accent)";
+                banner.style.backgroundColor = "rgba(77, 124, 255, 0.1)";
+                banner.style.borderColor = "var(--accent)";
+                banner.style.boxShadow = "0 0 15px rgba(77, 124, 255, 0.3)";
+                currentDomSession = "NY";
+            } else if (isAsia) {
+                banner.innerText = "🟣 ASIA ACTIVE";
+                banner.style.color = "var(--purple)";
+                banner.style.backgroundColor = "rgba(179, 102, 255, 0.1)";
+                banner.style.borderColor = "var(--purple)";
+                banner.style.boxShadow = "0 0 15px rgba(179, 102, 255, 0.3)";
+                currentDomSession = "ASIA";
+            } else {
+                banner.innerText = "🔴 LOW VOLUME ZONE";
+                banner.style.color = "var(--danger)";
+                banner.style.backgroundColor = "rgba(255, 77, 77, 0.1)";
+                banner.style.borderColor = "var(--danger)";
+                banner.style.boxShadow = "0 0 15px rgba(255, 77, 77, 0.3)";
+                currentDomSession = ""; 
+            }
+        }
+        
+        const sessionSelect = document.getElementById('tSession');
+        if (sessionSelect && currentDomSession && document.activeElement !== sessionSelect) {
+            sessionSelect.value = currentDomSession;
+        }
+    }
+
+    async function init() {
+        setTimeout(() => document.body.classList.remove('system-connect'), 700); 
+
+        try {
+            const localData = localStorage.getItem(currentKey);
+            if (localData) {
+                trades = JSON.parse(localData);
+                updateDisplay();
+            } else {
+                legacyKeys.forEach(k => {
+                    const d = JSON.parse(localStorage.getItem(k));
+                    if(d && Array.isArray(d)) trades = [...trades, ...d];
+                });
+                if (trades.length > 0) {
+                    trades = Array.from(new Set(trades.map(t => JSON.stringify(t)))).map(t => JSON.parse(t));
+                    updateDisplay();
+                }
+            }
+        } catch(e) { console.error("Local load failed", e); }
+
+        try {
+            const request = indexedDB.open("AlphaSovereignGhostVault_V73", 1);
+            request.onupgradeneeded = e => e.target.result.createObjectStore("trades");
+            request.onsuccess = e => {
+                db = e.target.result;
+                const tx = db.transaction("trades", "readonly");
+                const getRequest = tx.objectStore("trades").get("master_record");
+                getRequest.onsuccess = () => {
+                    if (getRequest.result) {
+                        trades = JSON.parse(getRequest.result);
+                        localStorage.setItem(currentKey, getRequest.result); 
+                        updateDisplay();
+                    }
+                };
+            };
+        } catch(e) { console.warn("Ghost Vault inactive."); }
+
+        setInterval(checkSessions, 1000); 
+        checkSessions();
+
+        buildChart(); 
+        initMagneticCards();
+        initGlassTrace();
+        spawnBackgroundNodes();
+        
+        document.querySelectorAll('input').forEach(inp => {
+            inp.addEventListener('keydown', () => {
+                const orb = document.getElementById('cursor-orb');
+                if(orb) {
+                    orb.style.boxShadow = '0 0 40px #fff, 0 0 80px var(--cyan)';
+                    orb.style.background = '#fff';
+                    setTimeout(() => { orb.style.boxShadow = ''; orb.style.background = ''; }, 60);
+                }
+                inp.classList.add('typing-pulse');
+                clearTimeout(inp.typingTimeout);
+                inp.typingTimeout = setTimeout(() => inp.classList.remove('typing-pulse'), 150);
+            });
+        });
+
+        setTimeout(() => { if(mainChart) mainChart.resize(); renderCalendar(); }, 500);
+    }
+
+    function spawnBackgroundNodes() {
+        for(let i=0; i<25; i++) {
+            let node = document.createElement('div');
+            node.className = 'bg-node';
+            node.style.left = Math.random() * 100 + 'vw';
+            node.style.animationDuration = (Math.random() * 15 + 10) + 's';
+            node.style.animationDelay = (Math.random() * 10) + 's';
+            document.body.appendChild(node);
+        }
+    }
+
+    function scrambleRowText(el, txt) {
+        if(el.isScrambling) return;
+        el.isScrambling = true;
+        let chars = "01$#X@*&!";
+        let count = 0;
+        let int = setInterval(() => {
+            let str = "";
+            for(let i=0; i<txt.length; i++) str += chars[Math.floor(Math.random()*chars.length)];
+            el.innerText = str;
+            count++;
+            if(count > 5) { clearInterval(int); el.innerText = txt; el.isScrambling = false; }
+        }, 30);
+    }
+
+    function scrambleText(btn) {
+        const span = btn.querySelector('.btn-text');
+        if(!span) return;
+        const ogText = "EXECUTE LOG";
+        span.innerText = "01101011 01";
+        setTimeout(() => span.innerText = "E1X0C1T0 L0G", 50);
+        setTimeout(() => span.innerText = "0X1CUTE 101", 100);
+        setTimeout(() => span.innerText = ogText, 150);
+    }
+
+    function ghostMirror() {
+        const data = JSON.stringify(trades);
+        localStorage.setItem(currentKey, data);
+        if(db) {
+            try {
+                const tx = db.transaction("trades", "readwrite");
+                tx.objectStore("trades").put(data, "master_record");
+            } catch(e) {}
+        }
+        
+        const vaultUi = document.getElementById('vaultStatusText');
+        if(vaultUi) {
+            vaultUi.classList.remove('sync-flare');
+            void vaultUi.offsetWidth;
+            vaultUi.classList.add('sync-flare');
+        }
+    }
+
+    function syncRisk(source) {
+        const bal = parseFloat(document.getElementById('bal').value) || 0;
+        const pInput = document.getElementById('riskPct');
+        const cInput = document.getElementById('riskCash');
+        if(source === 'pct') {
+            const pct = parseFloat(pInput.value) || 0;
+            cInput.value = ((bal * pct) / 100).toFixed(2);
+        } else {
+            const cash = parseFloat(cInput.value) || 0;
+            pInput.value = bal > 0 ? ((cash / bal) * 100).toFixed(2) : 0;
+        }
+        calcLots();
+    }
+
+    function calcLots() {
+        const b = parseFloat(document.getElementById('bal').value) || 0;
+        const rPct = parseFloat(document.getElementById('riskPct').value) || 0;
+        const s = parseFloat(document.getElementById('sl').value) || 0;
+        const m = parseFloat(document.getElementById('fxPair').value);
+        const lotOut = document.getElementById('lotOut');
+        const result = (b > 0 && s > 0 && m > 0) ? ((b * (rPct/100)) / (s * m)) : 0;
+        lotOut.innerText = result.toFixed(2);
+        lotOut.style.animation = 'none'; void lotOut.offsetWidth; lotOut.style.animation = 'glitchText 0.3s';
+    }
+
+    function spawnFloatingText(e, profit) {
+        const txt = document.createElement('div');
+        txt.innerText = profit >= 0 ? `+$${profit}` : `-$${Math.abs(profit)}`;
+        txt.style.position = 'fixed'; txt.style.left = `${e.clientX}px`; txt.style.top = `${e.clientY - 20}px`;
+        txt.style.color = profit >= 0 ? 'var(--success)' : 'var(--danger)';
+        txt.style.fontWeight = '800'; txt.style.fontSize = '2rem'; txt.style.fontFamily = 'JetBrains Mono';
+        txt.style.textShadow = `0 0 20px ${profit >= 0 ? 'var(--success)' : 'var(--danger)'}`;
+        txt.style.pointerEvents = 'none'; txt.style.zIndex = '10000';
+        txt.style.transition = 'all 1.5s cubic-bezier(0.1, 0.8, 0.3, 1)';
+        document.body.appendChild(txt);
+        setTimeout(() => { txt.style.transform = 'translateY(-120px) scale(1.2)'; txt.style.opacity = '0'; }, 10);
+        setTimeout(() => txt.remove(), 1500);
+    }
+
+    function spawnParticles(isWin, e) {
+        const color = isWin ? '#00f2ff' : '#ff4d4d'; 
+        for(let i = 0; i < 50; i++) {
+            let spark = document.createElement('div');
+            spark.className = 'alpha-particle';
+            spark.style.left = (e && e.clientX ? e.clientX : window.innerWidth/2) + 'px'; 
+            spark.style.top = (e && e.clientY ? e.clientY : window.innerHeight/2) + 'px';
+            let size = Math.random() * 6 + 2;
+            spark.style.width = `${size}px`; spark.style.height = `${size}px`;
+            spark.style.backgroundColor = color; spark.style.boxShadow = `0 0 ${size*2}px ${color}`;
+            document.body.appendChild(spark);
+            setTimeout(() => {
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 500 + 100;
+                spark.style.transform = `translate(${Math.cos(angle)*distance}px, ${Math.sin(angle)*distance}px) scale(0)`;
+                spark.style.transition = 'all 1.2s cubic-bezier(0.1, 0.8, 0.3, 1)';
+            }, 10);
+            setTimeout(() => spark.remove(), 1200);
+        }
+    }
+
+    function spawnShatter(e) {
+        for(let i=0; i<12; i++) {
+            let shard = document.createElement('div');
+            shard.className = 'shatter-shard';
+            shard.style.left = (e && e.clientX ? e.clientX : window.innerWidth/2) + 'px'; 
+            shard.style.top = (e && e.clientY ? e.clientY : window.innerHeight/2) + 'px';
+            let clipPath = `polygon(${Math.random()*100}% 0%, 100% ${Math.random()*100}%, ${Math.random()*100}% 100%, 0% ${Math.random()*100}%)`;
+            shard.style.clipPath = clipPath;
+            shard.style.width = (Math.random() * 15 + 5) + 'px';
+            shard.style.height = (Math.random() * 15 + 5) + 'px';
+            shard.style.backgroundColor = Math.random() > 0.5 ? 'var(--danger)' : '#fff';
+            document.body.appendChild(shard);
+            
+            let angle = Math.random() * Math.PI * 2;
+            let velocity = Math.random() * 100 + 50;
+            let rot = Math.random() * 720 - 360;
+            setTimeout(() => {
+                shard.style.transform = `translate(${Math.cos(angle)*velocity}px, ${Math.sin(angle)*velocity + 150}px) rotate(${rot}deg)`;
+                shard.style.opacity = '0';
+                shard.style.transition = 'all 0.8s cubic-bezier(0.25, 1, 0.5, 1)';
+            }, 10);
+            setTimeout(() => shard.remove(), 800);
+        }
+    }
+
+    function spawnMatrixRain(isWin) {
+        const color = isWin ? 'var(--success)' : 'var(--danger)';
+        const chars = '01$#X';
+        for (let i = 0; i < 20; i++) {
+            let drop = document.createElement('div');
+            drop.className = 'matrix-drop';
+            drop.style.color = color;
+            drop.style.textShadow = `0 0 10px ${color}`;
+            drop.style.left = Math.random() * 100 + 'vw';
+            drop.style.animationDuration = (Math.random() * 1.5 + 0.8) + 's';
+            drop.style.fontSize = (Math.random() * 1.5 + 0.8) + 'rem';
+            drop.innerText = chars[Math.floor(Math.random() * chars.length)];
+            document.body.appendChild(drop);
+
+            let interval = setInterval(() => {
+                if(drop && drop.parentNode) drop.innerText = chars[Math.floor(Math.random() * chars.length)];
+            }, 100);
+
+            setTimeout(() => { clearInterval(interval); if(drop && drop.parentNode) drop.remove(); }, 2500);
+        }
+    }
+
+    function initMagneticCards() {
+        attachMagnetic('.premium-card, .chart-box');
+    }
+    
+    function attachMagnetic(selector) {
+        const elements = document.querySelectorAll(selector);
+        elements.forEach(el => {
+            const newEl = el.cloneNode(true);
+            if(el.parentNode) el.parentNode.replaceChild(newEl, el);
+            
+            newEl.addEventListener('mousemove', e => {
+                const rect = newEl.getBoundingClientRect();
+                const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+                const centerX = rect.width / 2; const centerY = rect.height / 2;
+                const multiplier = newEl.tagName === 'TR' ? 1.5 : (newEl.classList.contains('chart-box') ? 3 : 10);
+                const rotateX = ((y - centerY) / centerY) * -multiplier; 
+                const rotateY = ((x - centerX) / centerX) * multiplier;
+                const translateZ = newEl.tagName === 'TR' ? '5px' : 'scale(1.02)';
+                newEl.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(${newEl.tagName==='TR'? '15px': '0'}) ${newEl.tagName!=='TR'? translateZ : ''}`;
+            });
+            newEl.addEventListener('mouseleave', () => { newEl.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px) scale(1)`; });
+        });
+    }
+
+    function animateNumber(id, start, end, duration) {
+        const el = document.getElementById(id); if(!el) return;
+        if (el.animId) cancelAnimationFrame(el.animId);
+        
+        el.classList.remove('glitch-anim'); void el.offsetWidth; el.classList.add('glitch-anim');
+        
+        const matrixChars = '01#@$%&!';
+        let startTimestamp = null;
+        
+        const step = (timestamp) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const current = progress * (end - start) + start;
+            
+            if (progress < 0.15 && id !== 'lvlDisplay') {
+                let randStr = '';
+                for(let i=0; i<4; i++) randStr += matrixChars[Math.floor(Math.random() * matrixChars.length)];
+                el.innerHTML = randStr;
+            } else {
+                if(id === 'totalPL' || id === 'maxDD') el.innerHTML = current.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                else el.innerHTML = Math.floor(current);
+            }
+
+            if (progress < 1) {
+                el.animId = window.requestAnimationFrame(step);
+            } else {
+                if(id === 'totalPL' || id === 'maxDD') el.innerHTML = end.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+                else el.innerHTML = end;
+            }
+        };
+        el.animId = window.requestAnimationFrame(step);
+    }
+
+    function playHapticAudio(isWin) {
+        try {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioContext(); const osc = ctx.createOscillator(); const gain = ctx.createGain();
+            osc.connect(gain); gain.connect(ctx.destination);
+            if (isWin) {
+                osc.type = 'sine'; osc.frequency.setValueAtTime(440, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+            } else {
+                osc.type = 'triangle'; osc.frequency.setValueAtTime(200, ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.2);
+                gain.gain.setValueAtTime(0.1, ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.4);
+            }
+            osc.start(); osc.stop(ctx.currentTime + 0.5);
+        } catch(e) {}
+    }
+
+    function toggleZen() { document.body.classList.toggle('zen-active'); setTimeout(() => { if(mainChart) mainChart.resize(); }, 500); }
+
+    function buildChart(gradientColor = 'rgba(77, 124, 255, 0.15)', borderColor = '#4d7cff') {
+        const chartCanvas = document.getElementById('mainChart');
+        if(!chartCanvas) return;
+        
+        if(typeof Chart === 'undefined') {
+            setTimeout(() => buildChart(gradientColor, borderColor), 500);
+            return;
+        }
+        
+        const mCtx = chartCanvas.getContext('2d');
+        if (mainChart) mainChart.destroy();
+        
+        const safeData = window.latestHistory && window.latestHistory.length > 0 ? window.latestHistory : [0];
+        const safeLabels = safeData.map((_, i) => i);
+
+        mainChart = new Chart(mCtx, {
+            type: 'line',
+            data: { labels: safeLabels, datasets: [{ data: safeData, borderColor: borderColor, backgroundColor: gradientColor, fill: true, tension: 0.4, borderWidth: 6, pointRadius: 6, pointBackgroundColor: borderColor }]},
+            options: { responsive: true, maintainAspectRatio: false, animations: { y: { duration: 2500, easing: 'easeInOutQuart', from: 0 } }, plugins: { legend: { display: false } }, scales: { y: { grid: { color: 'rgba(255,255,255,0.08)' }, ticks: { color: '#94a3b8' } }, x: { display: false } } }
+        });
+    }
+
+    function logTrade(e) {
+        const btn = e.currentTarget; 
+        const rect = btn.getBoundingClientRect();
+        const circle = document.createElement('span');
+        const diameter = Math.max(rect.width, rect.height); const radius = diameter / 2;
+        circle.style.width = circle.style.height = `${diameter}px`; 
+        circle.style.left = `${e.clientX - rect.left - radius}px`; 
+        circle.style.top = `${e.clientY - rect.top - radius}px`;
+        circle.classList.add('ripple'); const ripple = btn.querySelector('.ripple'); if (ripple) ripple.remove(); btn.appendChild(circle);
+        
+        const d = document.getElementById('tDate').value, tStr = document.getElementById('tTicker').value, pStr = document.getElementById('tProfit').value, s = document.getElementById('tSession').value, n = document.getElementById('tNotes').value, imgInput = document.getElementById('tImg').files[0];
+        
+        const p = parseFloat(pStr);
+        const t = tStr ? String(tStr).toUpperCase() : "";
+        if(!d || isNaN(p)) {
+            document.getElementById('cursor-orb').classList.remove('targeting-mode');
+            return alert("Data Check Required: Valid Date and Profit Needed.");
+        }
+        
+        document.getElementById('terminalMain').classList.add('trade-quake');
+        document.body.classList.add('hyper-warp');
+        btn.classList.add('overclock');
+
+        let uplink = document.createElement('div');
+        uplink.className = 'sidebar-uplink';
+        document.querySelector('aside').appendChild(uplink);
+
+        let glitchChars = "01$#X@*&!";
+        let glitchInt = setInterval(() => {
+            let str = "";
+            for(let i=0; i<15; i++) str += glitchChars[Math.floor(Math.random()*glitchChars.length)];
+            document.title = str;
+        }, 50);
+
+        let shockwave = document.createElement('div');
+        shockwave.className = 'sonic-shockwave';
+        shockwave.style.left = (e && e.clientX ? e.clientX : window.innerWidth/2) + 'px';
+        shockwave.style.top = (e && e.clientY ? e.clientY : window.innerHeight/2) + 'px';
+        if (p < 0) shockwave.style.borderColor = 'var(--danger)';
+        document.body.appendChild(shockwave);
+
+        if (p < 0) {
+            document.body.classList.add('system-damage');
+            setTimeout(() => document.body.classList.remove('system-damage'), 800);
+        }
+
+        setTimeout(() => { 
+            document.getElementById('terminalMain').classList.remove('trade-quake');
+            document.body.classList.remove('hyper-warp'); 
+            btn.classList.remove('overclock');
+            uplink.remove();
+            if(shockwave && shockwave.parentNode) shockwave.remove();
+            clearInterval(glitchInt); document.title = baseTitle;
+            document.getElementById('cursor-orb').classList.remove('targeting-mode'); 
+        }, 800);
+
+        playHapticAudio(p >= 0); 
+        spawnParticles(p >= 0, e); 
+        spawnFloatingText(e, p);
+        spawnMatrixRain(p >= 0); 
+
+        // V76.0 FIX: Safely grab image URL or log as null, un-style the quantum upload input
+        const imgEl = document.getElementById('tImg');
+        imgEl.classList.remove('secured-file'); 
+
+        if(imgInput) {
+            const reader = new FileReader(); reader.readAsDataURL(imgInput);
+            reader.onload = () => { trades.push({date:d, ticker:t, profit:p, session:s, notes:n, img:reader.result}); finalize(); };
+        } else { trades.push({date:d, ticker:t, profit:p, session:s, notes:n, img:null}); finalize(); }
+    }
+
+    function deleteTrade(e, index) {
+        const row = e.currentTarget.closest('tr');
+        row.classList.add('row-shatter');
+        playHapticAudio(false); 
+        spawnShatter(e); 
+        setTimeout(() => { trades.splice(index, 1); finalize(); }, 400);
+    }
+
+    function hardReset() { 
+        if(confirm("DANGER: INITIATE NUCLEAR EMP DELETION?")) { 
+            document.body.classList.add('emp-detonation');
+            playHapticAudio(false);
+            setTimeout(() => { localStorage.clear(); indexedDB.deleteDatabase("AlphaSovereignGhostVault_V73"); location.reload(); }, 1500);
+        } 
+    }
+
+    function finalize() { ghostMirror(); updateDisplay(); }
+    function copyBackup() { navigator.clipboard.writeText(localStorage.getItem(currentKey)); alert("Cloud Backup Ready!"); }
+
+    function updateDisplay() {
+        const body = document.getElementById('logs'); 
+        if(!body) return;
+        body.innerHTML = '';
+        let total = 0, history = [0], currentStreak = 0, currentLossStreak = 0, bestTradeVal = 0;
+        let ldnWins = 0, ldnTotal = 0, nyWins = 0, nyTotal = 0;
+        const startingBal = parseFloat(document.getElementById('bal').value) || 0;
+        let peak = startingBal; let maxDrawdownPct = 0;
+        let dayStats = [0,0,0,0,0,0,0];
+        
+        let sortedTrades = [...trades].sort((a,b) => new Date(a.date) - new Date(b.date));
+        
+        try {
+            sortedTrades.forEach((t, i) => {
+                let p = parseFloat(t.profit) || 0;
+                total += p; history.push(total);
+                if (p > bestTradeVal) bestTradeVal = p;
+                let runningEquity = startingBal + total;
+                if (runningEquity > peak) peak = runningEquity;
+                let currentDD = peak > 0 ? ((peak - runningEquity) / peak) * 100 : 0;
+                if (currentDD > maxDrawdownPct) maxDrawdownPct = currentDD;
+                if (p > 0) { currentStreak++; currentLossStreak = 0; } else if (p < 0) { currentStreak = 0; currentLossStreak++; }
+                if(t.session === 'LDN') { ldnTotal++; if(p > 0) ldnWins++; }
+                if(t.session === 'NY') { nyTotal++; if(p > 0) nyWins++; }
+                
+                let dObj = new Date(t.date); 
+                if(!isNaN(dObj)) dayStats[dObj.getDay()] += p;
+                
+                const chartHtml = t.img ? `<img src="${t.img}" style="width:70px; height:40px; border-radius:5px; cursor:pointer;" onclick="openModal('${t.img}')">` : '-';
+                
+                const safeNotes = t.notes ? String(t.notes).replace(/'/g, "&apos;").replace(/"/g, "&quot;") : "";
+                const noteHtml = safeNotes ? `<span class="note-icon" data-note="${safeNotes}">📝</span>` : '-';
+                
+                let badgeClass = t.session === 'LDN' ? 'badge-ldn' : (t.session === 'NY' ? 'badge-ny' : (t.session === 'ASIA' ? 'badge-asia' : ''));
+                let sessionHtml = t.session ? `<span class="session-badge ${badgeClass}">${t.session}</span>` : `<span class="session-badge" style="background:#333;color:#fff;">N/A</span>`;
+                
+                const rowClass = p >= 0 ? 'win-row' : 'loss-row';
+                const safeTicker = t.ticker ? String(t.ticker).replace(/'/g, "") : "N/A";
+                
+                body.innerHTML += `<tr class="${rowClass}" style="animation-delay: ${i * 0.05}s"><td>${t.date}</td><td>${sessionHtml}</td><td onmouseenter="scrambleRowText(this, '${safeTicker}')">${safeTicker}</td><td style="color:${p>=0?'var(--success)':'var(--danger)'}">$${p.toFixed(2)}</td><td>${noteHtml}</td><td>${chartHtml}</td><td class="delete-btn" onclick="deleteTrade(event, ${i})" style="color:var(--danger); font-size:1.2rem;">🗑️</td></tr>`;
+            });
+        } catch(e) { console.error("Data render blocked a crash:", e); }
+        
+        setTimeout(() => attachMagnetic('#tradeTable tr'), 50);
+
+        const chartGradient = total >= 0 ? 'rgba(0, 242, 255, 0.15)' : 'rgba(255, 77, 77, 0.15)';
+        const chartBorder = total >= 0 ? '#00f2ff' : '#ff4d4d';
+        
+        window.latestHistory = history;
+        buildChart(chartGradient, chartBorder);
+        
+        const chartCanvas = document.getElementById('mainChart');
+        if(chartCanvas) {
+            if(total >= 0) { chartCanvas.classList.add('liquid-glow-win'); chartCanvas.classList.remove('liquid-glow-loss'); }
+            else { chartCanvas.classList.add('liquid-glow-loss'); chartCanvas.classList.remove('liquid-glow-win'); }
+        }
+
+        const edgeContainer = document.getElementById('edgeMatrix'); 
+        if(edgeContainer) {
+            edgeContainer.innerHTML = '';
+            const dayIndices = [1, 2, 3, 4, 5];
+            const dayNames = ['MON', 'TUE', 'WED', 'THU', 'FRI'];
+            dayIndices.forEach((dIdx, i) => {
+                let pnl = dayStats[dIdx] || 0;
+                let color = pnl > 0 ? 'var(--success)' : (pnl < 0 ? 'var(--danger)' : '#a0aec0');
+                edgeContainer.innerHTML += `<div class="edge-box"><div class="edge-day">${dayNames[i]}</div><div style="color:${color};">$${pnl.toFixed(0)}</div></div>`;
+            });
+        }
+        
+        const streakCard = document.getElementById('winStreakCard');
+        if(streakCard) {
+            if (currentStreak >= 5) {
+                streakCard.classList.add('streak-inferno');
+                document.body.classList.add('inferno-active');
+                document.body.classList.remove('flow-state-active');
+            } else if (currentStreak >= 3) { 
+                streakCard.classList.remove('streak-inferno');
+                document.body.classList.remove('inferno-active');
+                streakCard.classList.add('flow-state-card'); 
+                document.body.classList.add('flow-state-active'); 
+            } else { 
+                streakCard.classList.remove('flow-state-card'); 
+                document.body.classList.remove('flow-state-active'); 
+                streakCard.classList.remove('streak-inferno');
+                document.body.classList.remove('inferno-active');
+            }
+        }
+        
+        const alphaCard = document.getElementById('alphaCard');
+        if(alphaCard) {
+            if (currentLossStreak >= 2) alphaCard.classList.add('dd-alert'); else alphaCard.classList.remove('dd-alert');
+            if (total > 0 && (startingBal + total) >= peak && trades.length > 0) {
+                alphaCard.classList.add('ath-glow');
+            } else {
+                alphaCard.classList.remove('ath-glow');
+            }
+        }
+
+        const targetLdn = ldnTotal > 0 ? (ldnWins/ldnTotal)*100 : 0;
+        const targetNy = nyTotal > 0 ? (nyWins/nyTotal)*100 : 0;
+        const targetConsist = trades.length > 0 ? Math.min(100, (trades.filter(t=>(parseFloat(t.profit)||0)>0).length/trades.length * 100)) : 0;
+        
+        animateNumber('totalPL', currentNumbers.totalPL, total, 1000);
+        animateNumber('maxDD', currentNumbers.maxDD, maxDrawdownPct, 1000);
+        animateNumber('winStreak', currentNumbers.winStreak, currentStreak, 1000);
+        animateNumber('ldnWR', currentNumbers.ldnWR, targetLdn, 1000);
+        animateNumber('nyWR', currentNumbers.nyWR, targetNy, 1000);
+        animateNumber('consistScore', currentNumbers.consistScore, targetConsist, 1000);
+        currentNumbers = { totalPL: total, maxDD: maxDrawdownPct, winStreak: currentStreak, ldnWR: targetLdn, nyWR: targetNy, consistScore: targetConsist };
+        
+        const bestTradeEl = document.getElementById('bestTrade');
+        if(bestTradeEl) bestTradeEl.innerText = `BEST: $${bestTradeVal.toFixed(0)}`;
+        document.title = baseTitle;
+        
+        const threshold = 1000;
+        let currentLevel = total > 0 ? Math.floor(total / threshold) + 1 : 1;
+        let progressPct = total > 0 ? ((total % threshold) / threshold) * 100 : 0;
+        
+        let rankStr = "NOVICE"; let rankColor = "#a0aec0"; let bgGlow = "rgba(160, 174, 192, 0.05)";
+        if(currentLevel >= 3) { rankStr = "INITIATE"; rankColor = "var(--cyan)"; bgGlow = "rgba(0, 242, 255, 0.08)"; }
+        if(currentLevel >= 5) { rankStr = "OPERATOR"; rankColor = "var(--success)"; bgGlow = "rgba(0, 255, 163, 0.08)"; }
+        if(currentLevel >= 10) { rankStr = "TACTICIAN"; rankColor = "#4d7cff"; bgGlow = "rgba(77, 124, 255, 0.08)"; }
+        if(currentLevel >= 15) { rankStr = "PROFESSIONAL"; rankColor = "var(--gold)"; bgGlow = "rgba(255, 204, 51, 0.08)"; }
+        if(currentLevel >= 25) { rankStr = "ELITE"; rankColor = "#ff8c00"; bgGlow = "rgba(255, 140, 0, 0.08)"; }
+        if(currentLevel >= 50) { rankStr = "APEX PREDATOR"; rankColor = "var(--danger)"; bgGlow = "rgba(255, 77, 77, 0.12)"; }
+        if(currentLevel >= 100) { rankStr = "SOVEREIGN"; rankColor = "var(--purple)"; bgGlow = "rgba(179, 102, 255, 0.15)"; }
+
+        const mainEl = document.getElementById('terminalMain');
+        if(mainEl) mainEl.style.backgroundImage = `linear-gradient(rgba(77, 124, 255, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(77, 124, 255, 0.03) 1px, transparent 1px), radial-gradient(circle at 50% 0%, ${bgGlow} 0%, #010205 100%)`;
+
+        const targetBar = document.getElementById('targetBar'); if(targetBar) targetBar.style.width = `${progressPct}%`;
+        const lvlDisp = document.getElementById('lvlDisplay'); if(lvlDisp) lvlDisp.innerText = currentLevel;
+        
+        const rankText = document.getElementById('rankText');
+        if(rankText) {
+            rankText.innerText = rankStr;
+            rankText.style.color = rankColor;
+            rankText.style.textShadow = `0 0 15px ${rankColor}`;
+        }
+        
+        const progSub = document.getElementById('progressSubtext');
+        if(progSub) progSub.innerText = `${progressPct.toFixed(1)}% TO LEVEL ${currentLevel + 1}`;
+        
+        if (currentLevel > lastLevel && total > 0 && trades.length > 0) {
+            let matrix = document.getElementById('levelUpMatrix');
+            if(matrix) {
+                document.getElementById('newRankDisplay').innerText = rankStr;
+                document.getElementById('newRankDisplay').style.color = rankColor;
+                document.getElementById('newRankDisplay').style.textShadow = `0 0 20px ${rankColor}`;
+                matrix.style.display = 'flex';
+                playHapticAudio(true); 
+                setTimeout(() => playHapticAudio(true), 150);
+                
+                spawnParticles(true);
+                setTimeout(() => spawnParticles(true), 200);
+
+                setTimeout(() => matrix.style.display = 'none', 2500);
+            }
+        }
+        lastLevel = currentLevel;
+
+        if(mainChart && mainChart.data) { mainChart.data.labels = history.map((_, i) => i); mainChart.data.datasets[0].data = history; mainChart.update(); }
+        renderCalendar();
+    }
+
+    function openModal(src) { 
+        document.getElementById('modalImg').src = src; 
+        const modal = document.getElementById('chartModal');
+        modal.classList.add('active-modal');
+        document.getElementById('modalImg').classList.remove('modal-unfold');
+        void document.getElementById('modalImg').offsetWidth; 
+        document.getElementById('modalImg').classList.add('modal-unfold');
+    }
+    
+    function closeModal() {
+        const modal = document.getElementById('chartModal');
+        modal.classList.remove('active-modal');
+    }
+
+    function renderCalendar() { 
+        const cal = document.getElementById('calDays'); if(!cal) return; cal.innerHTML = '';
+        const year = currentViewDate.getFullYear(), month = currentViewDate.getMonth();
+        const calHeader = document.getElementById('calHeader');
+        if(calHeader) calHeader.innerText = currentViewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        
+        const firstDay = new Date(year, month, 1).getDay(), daysInMonth = new Date(year, month + 1, 0).getDate();
+        for (let i = 0; i < firstDay; i++) cal.innerHTML += `<div></div>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+            const dStr = `${year}-${(month+1).toString().padStart(2, '0')}-${d.toString().padStart(2, '0')}`;
+            const dT = trades.filter(t => t.date === dStr);
+            const dayPL = dT.reduce((s,t)=>s + (parseFloat(t.profit)||0), 0);
+            
+            let style = '';
+            if (Math.abs(dayPL) > 500) {
+                style = `box-shadow: inset 0 0 20px ${dayPL > 0 ? 'rgba(0, 255, 163, 0.6)' : 'rgba(255, 77, 77, 0.6)'};`;
+            }
+            let titleText = dT.length > 0 ? `Net P/L: $${dayPL.toFixed(2)}` : 'No Trades Logged';
+            
+            cal.innerHTML += `<div class="cal-day ${dT.length > 0 ? (dayPL >= 0 ? 'cal-win' : 'cal-loss') : ''} ${dStr === '2026-02-23' ? 'cal-today' : ''}" style="${style}" title="${titleText}">${d}</div>`;
+        }
+    }
+    function changeMonth(dir) { currentViewDate.setMonth(currentViewDate.getMonth() + dir); renderCalendar(); }
+</script>
+</body>
+</html>
